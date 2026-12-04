@@ -2,12 +2,12 @@
 // Edit wording here only. Shared by the site, the admin page and the server rules.
 
 export const ITEMS = [
-  { k: "content", dim: "Teaching-learning", el: "Academics", n: "Academic content", lo: "Subject based", hi: "Themes based" },
-  { k: "pedagogy", dim: "Teaching-learning", el: "Academics", n: "Pedagogy", lo: "Content delivery", hi: "Experiential learning" },
-  { k: "schedule", dim: "Teaching-learning", el: "Academics", n: "Academic schedule", lo: "Rigid", hi: "Highly flexible" },
-  { k: "amethod", dim: "Teaching-learning", el: "Assessment", n: "Assessment methods", lo: "Common method", hi: "Customised to each student" },
-  { k: "evaluators", dim: "Teaching-learning", el: "Assessment", n: "Evaluators", lo: "Teachers", hi: "Multiple" },
-  { k: "aschedule", dim: "Teaching-learning", el: "Assessment", n: "Assessment schedule", lo: "Regular", hi: "Customised" },
+  { k: "content", dim: "Teaching-learning", el: "", n: "Academic content", lo: "Subject based", hi: "Themes based" },
+  { k: "pedagogy", dim: "Teaching-learning", el: "", n: "Pedagogy", lo: "Content delivery", hi: "Experiential learning" },
+  { k: "schedule", dim: "Teaching-learning", el: "", n: "Academic schedule", lo: "Rigid", hi: "Highly flexible" },
+  { k: "amethod", dim: "Assessment", el: "", n: "Assessment methods", lo: "Common method", hi: "Customised to each student" },
+  { k: "evaluators", dim: "Assessment", el: "", n: "Evaluators", lo: "Teachers", hi: "Multiple" },
+  { k: "aschedule", dim: "Assessment", el: "", n: "Assessment schedule", lo: "Regular", hi: "Customised" },
   { k: "relation", dim: "Learning experiences", el: "", n: "Teacher-student relation", lo: "Fear based", hi: "Extremely friendly" },
   { k: "community", dim: "Learning experiences", el: "", n: "Community living", lo: "No instances", hi: "Extensive" },
   { k: "governance", dim: "Learning experiences", el: "", n: "Student governance", lo: "Very minimal", hi: "Significant influence" },
