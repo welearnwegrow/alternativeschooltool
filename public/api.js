@@ -1,4 +1,7 @@
 // Talks to the Worker. The preview swaps this file for an in-browser register.
+import { WORKER_URL } from "./config.js";
+// On GitHub Pages the data comes from the Worker; when the Worker serves the site itself, same address.
+const BASE = location.hostname.endsWith("github.io") ? WORKER_URL.replace(/\/$/, "") : "";
 const KEY = "ast-admin-key";
 const key = () => { try { return sessionStorage.getItem(KEY) || ""; } catch { return ""; } };
 
@@ -7,7 +10,7 @@ async function call(method, path, body, admin) {
   if (admin) headers["x-admin-key"] = key();
   let res;
   try {
-    res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   } catch {
     return { ok: false, error: "Couldn't reach the server. Check your connection and try again." };
   }
@@ -24,5 +27,5 @@ export const api = {
   setKey: (k) => { try { sessionStorage.setItem(KEY, k); } catch {} },
   hasKey: () => !!key(),
   clearKey: () => { try { sessionStorage.removeItem(KEY); } catch {} },
-  editLink: (id, token) => `${location.origin}/#edit-rating-${id}-${token}`,
+  editLink: (id, token) => `${location.origin}${location.pathname}#edit-rating-${id}-${token}`,
 };

@@ -12,17 +12,31 @@ No sign-in is needed.
 - **School details:** only the person who added a school can edit its details. They do this by typing the same email again (case doesn't matter). After 8 wrong tries, editing is locked for an hour.
 - **Privacy:** emails and edit links are never shown publicly.
 
-Pages:
-- `/`: the public site
-- `/admin`: the admin page, which asks for the admin password. On it you can hide or unhide schools and ratings, delete ratings, edit any school (including its email), merge duplicate schools, and download or copy CSVs of schools and ratings.
+Where it runs:
+- **Site:** GitHub Pages, at `https://welearnwegrow.github.io/alternativeschooltool/`, published from `public/` by `.github/workflows/pages.yml` on every push. The admin page is `…/alternativeschooltool/admin.html`.
+- **Go-between:** a Cloudflare Worker, `alternativeschooltool`, that holds the Notion key and checks every request. The site's address for it is in `public/config.js`.
+- **Data:** two Notion databases, Schools and Ratings. The Worker re-reads them at most once a minute, so edits made directly in Notion show on the site within about a minute.
 
-## Deploying (Cloudflare, free plan)
+Admin, either in Notion or on the admin page:
+- tick **Hidden** to hide a school or rating from the site
+- edit any field
+- change a rating's **School** to move it (this is how you merge duplicates)
+- use Notion's export for a CSV. The admin page offers merge, hide, delete and CSV too.
 
-1. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository →** pick `welearnwegrow/alternativeschooltool` → **Save and Deploy**. The default deploy command (`npx wrangler deploy`) is right.
-2. Then go to **Settings → Variables and Secrets → Add →** type **Secret**, name `ADMIN_KEY`, and enter a password only you know → **Deploy**.
-3. Every push to `main` redeploys in about a minute.
+Don't edit the **ID** or **Edit key** columns in Notion. The site depends on them.
 
-The data is kept in one Durable Object called "main". Redeploying keeps it.
+## Setup
+
+1. **GitHub:** repo Settings → Pages → Source: **GitHub Actions**.
+2. **Notion:** in each database, ••• → Connections → add the **alternativeschooltool** connection.
+3. **Cloudflare:** Workers & Pages → Import a repository → `welearnwegrow/alternativeschooltool` → Save and Deploy. Then Settings → Variables and Secrets → add these Secrets:
+   - `NOTION_TOKEN`: the connection's internal integration secret
+   - `ADMIN_KEY`: the admin page password
+
+   The database IDs and the allowed site address are already in `wrangler.toml`.
+4. **Check:** if the Worker's address isn't `alternativeschooltool.jayajohnyramchandani.workers.dev`, put the real one in `public/config.js` and push.
+
+Every push redeploys both the site and the Worker.
 
 ## Changing the wording
 
@@ -32,7 +46,7 @@ Practices, bands, roles, management models and the citation are in `public/frame
 
 ```bash
 npm install
-echo "ADMIN_KEY=anything" > .dev.vars
+# .dev.vars: ADMIN_KEY=..., NOTION_TOKEN=..., and optionally NOTION_API_BASE to point at a test server
 npx wrangler dev
 ```
 
@@ -43,7 +57,8 @@ npx wrangler dev
 ## Files
 
 - `src/logic.js`: all rules: validation, the email check, edit links, admin actions, and what the public may see. The Worker and the preview both use it.
-- `src/worker.js`: the Worker, storage, the admin-password check, and a limit of 80 changes per connection every 10 minutes.
+- `src/worker.js`: the Worker: it keeps one copy of the register, saves changes one at a time, checks the admin password, allows only the GitHub Pages site to call it, and limits each connection to 80 changes per 10 minutes.
+- `src/notion.js`: maps schools and ratings to the Notion columns. The column names must match.
 - `public/`: the site (`index.html`, `admin.html`, `app.js`, `api.js`, `framework.js`, `style.css`).
 
 ## Limits worth knowing

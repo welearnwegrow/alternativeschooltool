@@ -84,8 +84,10 @@ export function adminView(st) {
 }
 
 // changes: list of ["school"|"rating", id, record-or-null] for the caller to save.
-export function handle(st, m, ctx) {
-  const { admin = false, now = Date.now(), newId, newToken } = ctx;
+// ctx.hash scrambles edit tokens before they are stored or compared (the Worker uses SHA-256).
+export async function handle(st, m, ctx) {
+  const { admin = false, now = Date.now(), newId, newToken, hash = async (t) => t } = ctx;
+  const tokenOk = async (r) => typeof m.token === "string" && m.token.length > 0 && r.token === (await hash(m.token));
   if (!m || typeof m.action !== "string") return fail(400, "Bad request.");
   const school = (id) => (typeof id === "string" ? st.schools[id] : undefined);
   const rating = (id) => (typeof id === "string" ? st.ratings[id] : undefined);
@@ -134,18 +136,18 @@ export function handle(st, m, ctx) {
       const p = ratingProblem(f);
       if (p) return fail(400, p);
       const id = newId("r"), token = newToken();
-      st.ratings[id] = { schoolId: m.schoolId, ...f, token, created: now, updated: now };
+      st.ratings[id] = { schoolId: m.schoolId, ...f, token: await hash(token), created: now, updated: now };
       return ok({ id, token }, [["rating", id, st.ratings[id]]]);
     }
     case "getRating": {
       const r = rating(m.id);
-      if (!r || r.token !== m.token) return fail(404, "That edit link doesn't work. It may have been mistyped, or the rating was removed.");
+      if (!r || !(await tokenOk(r))) return fail(404, "That edit link doesn't work. It may have been mistyped, or the rating was removed.");
       const { token, ...rest } = r;
       return ok({ rating: { id: m.id, ...rest } });
     }
     case "editRating": {
       const r = rating(m.id);
-      if (!r || r.token !== m.token) return fail(403, "That edit link doesn't work.");
+      if (!r || !(await tokenOk(r))) return fail(403, "That edit link doesn't work.");
       const f = ratingFields(m);
       const p = ratingProblem(f);
       if (p) return fail(400, p);
@@ -154,7 +156,7 @@ export function handle(st, m, ctx) {
     }
     case "deleteRating": {
       const r = rating(m.id);
-      if (!r || (!admin && r.token !== m.token)) return fail(403, "That edit link doesn't work.");
+      if (!r || (!admin && !(await tokenOk(r)))) return fail(403, "That edit link doesn't work.");
       delete st.ratings[m.id];
       return ok({}, [["rating", m.id, null]]);
     }

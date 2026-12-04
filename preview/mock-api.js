@@ -6,7 +6,7 @@ let n = 0, key = "";
 const newId = (p) => p + "pv" + (++n).toString(36) + Math.random().toString(36).slice(2, 7);
 const newToken = () => Array.from({ length: 24 }, () => "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]).join("");
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const run = (m, admin) => handle(st, m, { admin, now: Date.now(), newId, newToken }).body;
+const run = async (m, admin) => (await handle(st, m, { admin, now: Date.now(), newId, newToken })).body;
 
 // Sample schools and ratings, invented for the preview only.
 const day = 86400000, now = Date.now();
@@ -30,20 +30,20 @@ const samples = [
 ];
 const ORIG = ["Founded by the original philosopher", "Founded by followers of one philosophy", "Inspired by several philosophies", "Other or none"];
 const KEYS = ["content", "pedagogy", "schedule", "amethod", "evaluators", "aschedule", "relation", "community", "governance"];
-samples.forEach(([name, place, founded, board, o, ratings], i) => {
-  const { id } = run({ action: "addSchool", name, place, founded, board, origin: ORIG[o], email: `added-by-${i + 1}@example.org` }, false);
+const ready = (async () => { for (const [i, [name, place, founded, board, o, ratings]] of samples.entries()) {
+  const { id } = await run({ action: "addSchool", name, place, founded, board, origin: ORIG[o], email: `added-by-${i + 1}@example.org` }, false);
   st.schools[id].updated = st.schools[id].created = now - (10 - i) * day;
-  ratings.forEach(([role, roleOther, person, vals, mgmt, notes], j) => {
+  for (const [j, [role, roleOther, person, vals, mgmt, notes]] of ratings.entries()) {
     const r = Object.fromEntries(KEYS.map((k, x) => [k, vals[x]]));
-    const res = run({ action: "addRating", schoolId: id, role, roleOther, person, r, notes, mgmt }, false);
+    const res = await run({ action: "addRating", schoolId: id, role, roleOther, person, r, notes, mgmt }, false);
     st.ratings[res.id].updated = st.ratings[res.id].created = now - (9 - i) * day + j * 3600000;
-  });
-});
+  }
+} })();
 
 export const api = {
-  state: async () => ({ ok: true, ...clone(publicView(st)) }),
-  act: async (m) => { const b = run(clone(m), key === "preview"); return b.ok ? clone(b) : { ok: false, error: b.error }; },
-  adminState: async () => (key === "preview" ? { ok: true, ...clone(adminView(st)) } : { ok: false, error: "Wrong admin password. (In this preview it is: preview)" }),
+  state: async () => (await ready, { ok: true, ...clone(publicView(st)) }),
+  act: async (m) => { await ready; const b = await run(clone(m), key === "preview"); return b.ok ? clone(b) : { ok: false, error: b.error }; },
+  adminState: async () => (await ready, key === "preview" ? { ok: true, ...clone(adminView(st)) } : { ok: false, error: "Wrong admin password. (In this preview it is: preview)" }),
   setKey: (k) => { key = k; },
   hasKey: () => !!key,
   clearKey: () => { key = ""; },

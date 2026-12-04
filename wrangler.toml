@@ -1,6 +1,8 @@
 name = "alternativeschooltool"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
+# Keep variables added in the Cloudflare dashboard when deploying from GitHub.
+keep_vars = true
 
 [assets]
 directory = "./public"
@@ -17,3 +19,11 @@ new_sqlite_classes = ["Register"]
 # ADMIN_KEY is a secret (the admin page password). Set it in the Cloudflare dashboard:
 # Settings → Variables and Secrets → Add → Secret, or: npx wrangler secret put ADMIN_KEY
 # For local testing put ADMIN_KEY=... in a file called .dev.vars
+
+# Data lives in Notion. Secrets are set in Cloudflare (Settings → Variables and Secrets):
+#   NOTION_TOKEN   the alternativeschooltool connection's secret
+#   ADMIN_KEY      the admin page password
+[vars]
+NOTION_SCHOOLS_DB = "42c8552a0c4680d1b681f4a86e5cb4fa"
+NOTION_RATINGS_DB = "42c8552a0c4680c3b02dff8324ceac4b"
+ALLOWED_ORIGINS = "https://welearnwegrow.github.io"
