@@ -1,4 +1,4 @@
-import { ITEMS, BANDS, STEP_LABELS, MGMT, ROLES, ROLE_COLOURS, ROLE_INITIALS, ORIGINS, LIMITS, CITATION } from "./framework.js";
+import { ITEMS, BANDS, MGMT, ROLES, ROLE_COLOURS, ROLE_INITIALS, ORIGINS, LIMITS, CITATION } from "./framework.js";
 
 const BC = ["var(--b1)", "var(--b2)", "var(--b3)", "var(--b4)"];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -239,7 +239,7 @@ export function boot(api, mode = "public", root = document) {
      <div class="fld" id="oth" ${cur.role === "Other" ? "" : "hidden"}><label for="f-roleOther">Describe your role *</label><input id="f-roleOther" maxlength="${LIMITS.roleOther}" placeholder="e.g. alumnus, board member, visiting researcher" value="${esc(cur.roleOther)}"></div>
      <div class="fld"><label for="f-person">Name or initials (optional)</label><input id="f-person" maxlength="${LIMITS.person}" value="${esc(cur.person)}"><span class="meta" id="phint">Shown publicly next to your rating. Leave blank to show only your role.</span></div>
      ${ITEMS.map((it) => `<fieldset class="item"><legend>${esc(it.n)}</legend><div class="path">${esc(it.dim)}${it.el ? " › " + esc(it.el) : ""}</div>
-      <div class="opts">${[it.lo, "Mostly conventional", "Mostly alternative", it.hi].map((t, i) => `<label class="opt" style="--c:${BC[i]}"><input type="radio" name="r-${it.k}" value="${i + 1}" ${cur.r?.[it.k] === i + 1 ? "checked" : ""}><b>${i + 1} · ${STEP_LABELS[i]}</b><span>${esc(t)}</span></label>`).join("")}</div>
+      <div class="opts">${[it.lo, `In between, nearer “${it.lo}”`, `In between, nearer “${it.hi}”`, it.hi].map((t, i) => `<label class="opt${i === 1 || i === 2 ? " mid" : ""}" style="--c:${BC[i]}"><input type="radio" name="r-${it.k}" value="${i + 1}" ${cur.r?.[it.k] === i + 1 ? "checked" : ""}><b>${i + 1} · ${BANDS[i]}</b><span>${esc(t)}</span></label>`).join("")}</div>
       <textarea id="n-${it.k}" placeholder="Optional: an example from this school" aria-label="Example for ${esc(it.n)}" maxlength="${LIMITS.note}">${esc(cur.notes?.[it.k])}</textarea></fieldset>`).join("")}
      <fieldset class="item"><legend>Management model</legend><div class="path">Which comes closest to how the school is run? (Bush &amp; Glover, 2002)</div>
       <div class="opts mg">${MGMT.map(([m, d]) => `<label class="opt" style="--c:var(--b3)"><input type="radio" name="mgmt" value="${m}" ${cur.mgmt === m ? "checked" : ""}><b>${m}</b><span>${d}</span></label>`).join("")}</div></fieldset>
