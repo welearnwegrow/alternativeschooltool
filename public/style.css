@@ -102,11 +102,11 @@ fieldset{border:0;padding:0;margin:0}
 .chip input{position:absolute;opacity:0}
 .chip:has(input:checked){border:2px solid var(--ink);font-weight:600}
 .chip:focus-within{outline:3px solid var(--b3);outline-offset:2px}
-.grp{font-size:26px;margin:34px 0 4px;padding-top:14px;border-top:2px solid var(--ink)}
-.item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:var(--panel)}
-.item legend{float:left;width:100%;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.2;padding:0}
+.grp{font-size:26px;margin:40px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+.item{border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px;margin:12px 0;background:var(--panel)}
+.item legend{float:left;width:100%;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.25;padding:0;margin:0 0 14px}
 .item legend+*{clear:both}
-.item .path{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.item .path{font-size:13px;color:var(--mute);margin:-8px 0 12px}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .opt{position:relative;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:10px 12px;background:var(--bg);cursor:pointer;min-height:72px;display:flex;flex-direction:column;gap:4px}
 .opt:hover{border-color:var(--mute);border-top-color:var(--c)}
@@ -119,7 +119,7 @@ fieldset{border:0;padding:0;margin:0}
 .opt:has(input:checked) b::after{content:" ✓"}
 .mg .opt{border-top-width:1px;border-top-color:var(--line)}
 .mg{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.item textarea{margin-top:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.item textarea{display:block;margin-top:12px;width:100%;min-height:46px;height:46px;resize:vertical;padding:11px 12px;line-height:1.4;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line)}
 .done{border:2px solid var(--good);border-radius:12px;padding:20px;margin:20px 0}
 .linkbox{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
