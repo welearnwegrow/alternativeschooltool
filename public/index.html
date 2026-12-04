@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternative Schools Spectrum</title>
+<meta name="description" content="Schools place themselves on the conventional-to-alternative spectrum, practice by practice.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="public">
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1><a href="#schools">How alternative is your school?</a></h1>
+    <p>Schools place themselves on Jacob's (2019) expansion of Raywid's continuum, one practice at a time. Founders, facilitators, parents and students each add their own rating, so you can see where their views agree and where they differ.</p>
+   </div>
+   <div class="acts">
+    <a class="btn pri" href="#add">Add a school</a>
+    <a class="btn ghost" href="#rate">Add a rating for a school</a>
+   </div>
+  </div>
+  <nav aria-label="Views"><a href="#schools" id="nav-schools">All schools</a><a href="#about" id="nav-about">About the scale</a></nav>
+  <div class="fig"><svg id="spec" role="img" aria-label="Schools placed on the conventional to alternative spectrum"></svg></div>
+  <div class="figcap">Each dot is a school, placed by the average of all its ratings (1 = extreme conventional, 4 = extreme alternative). Select a dot to open that school.</div>
+ </div>
+</header>
+<main class="band"><div class="wrap">
+ <div class="status" id="status" role="status">Loading the register…</div>
+ <section id="view"></section>
+</div></main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

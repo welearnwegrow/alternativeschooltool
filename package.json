@@ -1,0 +1,14 @@
+{
+  "name": "alternativeschooltool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "preview": "node scripts/build-preview.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.165.0"
+  }
+}
