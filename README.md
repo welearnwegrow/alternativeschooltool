@@ -69,4 +69,4 @@ npx wrangler dev
 
 ## Source
 
-Jacob, E. (2020). *Educational process, learning experience and management model* [Doctoral dissertation, University of Kerala].
+Jacob, E. (2020). *Educational process, learning experiences and management model: A qualitative analysis of alternative schools in India* [Doctoral dissertation, University of Kerala].

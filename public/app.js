@@ -316,7 +316,7 @@ export function boot(api, mode = "public", root = document) {
      <p>Every practice is rated from 1 to 4. A school's position is the average across all its ratings and all their rated practices, rounded to the nearest band. Jacob did not use numeric cut-offs; she classified schools qualitatively. Treat the band here as a rough guide, not her method. Raywid noted that most alternative schools depart from convention in only a few areas, so the per-practice profile tells you more than the single average.</p>
      <h3>Limits of self-reporting</h3>
      <p>Jacob's study set out to test whether schools that call themselves "alternative" really are. A self-assessment cannot settle that question by itself, and this register does not check who is rating. Ratings from different roles at the same school are shown side by side. A spread of two or more points on any practice is flagged, because it means people experience the school differently.</p>
-     <h3>Source</h3><p>${esc(CITATION).replace("Educational process, learning experience and management model", "<i>Educational process, learning experience and management model</i>")}</p>
+     <h3>Source</h3><p>${esc(CITATION).replace("Educational process, learning experiences and management model: A qualitative analysis of alternative schools in India", "<i>Educational process, learning experiences and management model: A qualitative analysis of alternative schools in India</i>")}</p>
      <p class="meta">Raywid (1980, 1990) and Bush and Glover (2002) as cited in Jacob (2020).</p></div>`;
   }
 
