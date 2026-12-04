@@ -317,7 +317,7 @@ export function boot(api, mode = "public", root = document) {
      <h3>Limits of self-reporting</h3>
      <p>Jacob's study set out to test whether schools that call themselves "alternative" really are. A self-assessment cannot settle that question by itself, and this register does not check who is rating. Ratings from different roles at the same school are shown side by side. A spread of two or more points on any practice is flagged, because it means people experience the school differently.</p>
      <h3>Source</h3><p>${esc(CITATION).replace("Educational process, learning experience and management model", "<i>Educational process, learning experience and management model</i>")}</p>
-     <p class="meta">Raywid (1980, 1990) and Bush and Glover (2002) as cited in Jacob (2019).</p></div>`;
+     <p class="meta">Raywid (1980, 1990) and Bush and Glover (2002) as cited in Jacob (2020).</p></div>`;
   }
 
   // ---------- admin ----------

@@ -1,6 +1,6 @@
 # Alternative School Tool
 
-A public web tool where schools place themselves on the conventional-to-alternative spectrum, practice by practice. It uses the framework from Jacob (2019), an expansion of Raywid's continuum.
+A public web tool where schools place themselves on the conventional-to-alternative spectrum, practice by practice. It uses the framework from Jacob (2020), an expansion of Raywid's continuum.
 
 Anyone with the link can:
 - **see** every school, its place on the spectrum, and every rating
@@ -69,4 +69,4 @@ npx wrangler dev
 
 ## Source
 
-Jacob, E. (2019). *Educational process, learning experience and management model* [Doctoral dissertation, University of Kerala].
+Jacob, E. (2020). *Educational process, learning experience and management model* [Doctoral dissertation, University of Kerala].
